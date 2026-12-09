@@ -1,0 +1,11 @@
+You're sitting at 35,000 feet with zero Wi-Fi, you tap your card for snacks, and somehow it approves in two seconds.
+Without internet, that card machine can't reach your bank or Visa at all. So why doesn't it just decline?
+Instead of calling the bank, the terminal talks straight to that tiny gold chip on your card.
+Inside the chip sits a digital certificate signed by your bank, plus a hidden offline spending limit.
+The terminal checks that signature locally, confirms the card is genuine, and gives you a temporary green light.
+Here's where debit cards and credit cards split.
+A credit card runs on a pre-approved credit line, so the chip happily lets small snack purchases pass offline.
+Most debit cards, though, are programmed to demand a live balance check first, so they often decline mid-flight, or risk an overdraft once you land.
+For every approved tap, the terminal encrypts your receipt and stores it in a locked queue right inside its own memory.
+Then the moment your plane touches down and connects to airport Wi-Fi or cell towers, that whole batch shoots straight to your bank.
+That's why your phone buzzes at baggage claim for snacks you ate three hours ago. Follow for more everyday tech breakdowns.

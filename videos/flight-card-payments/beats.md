@@ -1,0 +1,16 @@
+# How Debit & Credit Cards Work on a Flight Without Internet — 3D Reel Plan
+
+Engine: Three.js 3D Explainer Engine (`animation-skills/skills/zach-d-films`) + ElevenLabs Voiceover  
+Format: `1080x1920` (9:16), `30 fps`, ~60–68 s (`209` words, `1,217` chars)  
+Reference Style: [How This Machine Made Tiny Portraits 🤔 (1080p).mp4](file:///f:/EDITS_Antigravity/References/How%20This%20Machine%20Made%20Tiny%20Portraits%20%F0%9F%A4%94%20(1080p).mp4) — 3D cartoon characters (`makeHuman`), metallic/PBR props, Bokeh DoF, UnrealBloom, continuous camera sweeps, bold `1–3` word captions.
+
+| Shot | Camera & 3D Scene (Three.js WebGL) | Spoken Anchor |
+|---|---|---|
+| 1. 35,000 ft Hook | 3D airplane cruising over sunlit 3D clouds with broken Wi-Fi rings (`No Internet`), camera sweeps into close-up cabin passenger tapping card on handheld POS terminal → `APPROVED` | "You're sitting at 35,000 feet with zero Wi-Fi, you tap your card for snacks, and somehow it approves in two seconds." |
+| 2. Offline Mystery | Camera pulls back from terminal → broken red dashed arc between POS terminal and distant Bank tower (`Offline — No Signal`) | "Without internet, that card machine can't reach your bank or Visa at all. So why doesn't it just decline?" |
+| 3. Macro Gold EMV Chip | Shallow-DoF macro camera dives onto the gold EMV chip on the 3D card → cutaway opens inside the chip revealing glowing **Bank Digital Certificate** + **Offline Limit** | "Instead of calling the bank, the terminal talks straight to that tiny gold chip on your card. Inside the chip sits a digital certificate signed by your bank, plus a hidden offline spending limit." |
+| 4. Local Verification | Glowing teal/violet handshake pulses between chip and POS reader → terminal locks green (`SIGNATURE VALID`) | "The terminal checks that signature locally, confirms the card is genuine, and gives you a temporary green light." |
+| 5. Credit vs Debit 3D Split | Side-by-side 3D orbiting cards: **Credit Card** (pre-approved line → `OFFLINE LIMIT OK` green) vs **Debit Card** (`LIVE BALANCE CHECK` → shakes red `DECLINED` / `OVERDRAFT RISK`) | "Here's where debit cards and credit cards split. A credit card runs on a pre-approved credit line, so the chip happily lets small snack purchases pass offline. Most debit cards, though, are programmed to demand a live balance check first, so they often decline mid-flight, or risk an overdraft once you land." |
+| 6. Store-and-Forward Queue | Cutaway 3D POS terminal memory vault → glowing encrypted receipt cubes drop and lock into offline queue (`#01, #02, #03...`) | "For every approved tap, the terminal encrypts your receipt and stores it in a locked queue right inside its own memory." |
+| 7. Touchdown & Batch Sync | 3D plane lands on glowing runway → airport cell tower pulses signal → encrypted batch cubes shoot skyward into the Bank server | "Then the moment your plane touches down and connects to airport Wi-Fi or cell towers, that whole batch shoots straight to your bank." |
+| 8. Baggage Claim Ping & CTA | 3D passenger (`makeHuman`) checks 3D smartphone at baggage claim → phone screen pops notification (`In-Flight Snacks · Charged 3h later`) | "That's why your phone buzzes at baggage claim for snacks you ate three hours ago. Follow for more everyday tech breakdowns." |

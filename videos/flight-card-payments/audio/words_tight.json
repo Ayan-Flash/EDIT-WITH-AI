@@ -1,0 +1,1465 @@
+[
+  {
+    "text": "You're",
+    "startMs": 0,
+    "endMs": 257,
+    "timestampMs": 0,
+    "confidence": 1.0
+  },
+  {
+    "text": " sitting",
+    "startMs": 271,
+    "endMs": 488,
+    "timestampMs": 271,
+    "confidence": 1.0
+  },
+  {
+    "text": " at",
+    "startMs": 521,
+    "endMs": 575,
+    "timestampMs": 521,
+    "confidence": 1.0
+  },
+  {
+    "text": " 35,000",
+    "startMs": 629,
+    "endMs": 1378,
+    "timestampMs": 629,
+    "confidence": 1.0
+  },
+  {
+    "text": " feet",
+    "startMs": 1443,
+    "endMs": 1617,
+    "timestampMs": 1443,
+    "confidence": 1.0
+  },
+  {
+    "text": " with",
+    "startMs": 1638,
+    "endMs": 1758,
+    "timestampMs": 1638,
+    "confidence": 1.0
+  },
+  {
+    "text": " zero",
+    "startMs": 1855,
+    "endMs": 2203,
+    "timestampMs": 1855,
+    "confidence": 1.0
+  },
+  {
+    "text": " Wi-Fi,",
+    "startMs": 2279,
+    "endMs": 2919,
+    "timestampMs": 2279,
+    "confidence": 1.0
+  },
+  {
+    "text": " you",
+    "startMs": 3071,
+    "endMs": 3168,
+    "timestampMs": 3071,
+    "confidence": 1.0
+  },
+  {
+    "text": " tap",
+    "startMs": 3244,
+    "endMs": 3450,
+    "timestampMs": 3244,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 3493,
+    "endMs": 3592,
+    "timestampMs": 3493,
+    "confidence": 1.0
+  },
+  {
+    "text": " card",
+    "startMs": 3646,
+    "endMs": 3852,
+    "timestampMs": 3646,
+    "confidence": 1.0
+  },
+  {
+    "text": " for",
+    "startMs": 3895,
+    "endMs": 3993,
+    "timestampMs": 3895,
+    "confidence": 1.0
+  },
+  {
+    "text": " snacks,",
+    "startMs": 4036,
+    "endMs": 4601,
+    "timestampMs": 4036,
+    "confidence": 1.0
+  },
+  {
+    "text": " and",
+    "startMs": 4785,
+    "endMs": 4915,
+    "timestampMs": 4785,
+    "confidence": 1.0
+  },
+  {
+    "text": " somehow",
+    "startMs": 4969,
+    "endMs": 5241,
+    "timestampMs": 4969,
+    "confidence": 1.0
+  },
+  {
+    "text": " it",
+    "startMs": 5295,
+    "endMs": 5360,
+    "timestampMs": 5295,
+    "confidence": 1.0
+  },
+  {
+    "text": " approves",
+    "startMs": 5393,
+    "endMs": 5827,
+    "timestampMs": 5393,
+    "confidence": 1.0
+  },
+  {
+    "text": " in",
+    "startMs": 5870,
+    "endMs": 5936,
+    "timestampMs": 5870,
+    "confidence": 1.0
+  },
+  {
+    "text": " two",
+    "startMs": 5990,
+    "endMs": 6141,
+    "timestampMs": 5990,
+    "confidence": 1.0
+  },
+  {
+    "text": " seconds.",
+    "startMs": 6207,
+    "endMs": 6717,
+    "timestampMs": 6207,
+    "confidence": 1.0
+  },
+  {
+    "text": " Without",
+    "startMs": 6857,
+    "endMs": 7150,
+    "timestampMs": 6857,
+    "confidence": 1.0
+  },
+  {
+    "text": " internet,",
+    "startMs": 7193,
+    "endMs": 7638,
+    "timestampMs": 7193,
+    "confidence": 1.0
+  },
+  {
+    "text": " that",
+    "startMs": 7790,
+    "endMs": 7952,
+    "timestampMs": 7790,
+    "confidence": 1.0
+  },
+  {
+    "text": " card",
+    "startMs": 8007,
+    "endMs": 8192,
+    "timestampMs": 8007,
+    "confidence": 1.0
+  },
+  {
+    "text": " machine",
+    "startMs": 8224,
+    "endMs": 8484,
+    "timestampMs": 8224,
+    "confidence": 1.0
+  },
+  {
+    "text": " can't",
+    "startMs": 8528,
+    "endMs": 8734,
+    "timestampMs": 8528,
+    "confidence": 1.0
+  },
+  {
+    "text": " reach",
+    "startMs": 8788,
+    "endMs": 8962,
+    "timestampMs": 8788,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 8994,
+    "endMs": 9103,
+    "timestampMs": 8994,
+    "confidence": 1.0
+  },
+  {
+    "text": " bank",
+    "startMs": 9168,
+    "endMs": 9407,
+    "timestampMs": 9168,
+    "confidence": 1.0
+  },
+  {
+    "text": " or",
+    "startMs": 9472,
+    "endMs": 9548,
+    "timestampMs": 9472,
+    "confidence": 1.0
+  },
+  {
+    "text": " Visa",
+    "startMs": 9623,
+    "endMs": 9917,
+    "timestampMs": 9623,
+    "confidence": 1.0
+  },
+  {
+    "text": " at",
+    "startMs": 9960,
+    "endMs": 10025,
+    "timestampMs": 9960,
+    "confidence": 1.0
+  },
+  {
+    "text": " all.",
+    "startMs": 10068,
+    "endMs": 10426,
+    "timestampMs": 10068,
+    "confidence": 1.0
+  },
+  {
+    "text": " So",
+    "startMs": 10566,
+    "endMs": 10794,
+    "timestampMs": 10566,
+    "confidence": 1.0
+  },
+  {
+    "text": " why",
+    "startMs": 10903,
+    "endMs": 11065,
+    "timestampMs": 10903,
+    "confidence": 1.0
+  },
+  {
+    "text": " doesn't",
+    "startMs": 11109,
+    "endMs": 11348,
+    "timestampMs": 11109,
+    "confidence": 1.0
+  },
+  {
+    "text": " it",
+    "startMs": 11391,
+    "endMs": 11456,
+    "timestampMs": 11391,
+    "confidence": 1.0
+  },
+  {
+    "text": " just",
+    "startMs": 11500,
+    "endMs": 11673,
+    "timestampMs": 11500,
+    "confidence": 1.0
+  },
+  {
+    "text": " decline?",
+    "startMs": 11717,
+    "endMs": 12302,
+    "timestampMs": 11717,
+    "confidence": 1.0
+  },
+  {
+    "text": " Instead",
+    "startMs": 12442,
+    "endMs": 12779,
+    "timestampMs": 12442,
+    "confidence": 1.0
+  },
+  {
+    "text": " of",
+    "startMs": 12811,
+    "endMs": 12855,
+    "timestampMs": 12811,
+    "confidence": 1.0
+  },
+  {
+    "text": " calling",
+    "startMs": 12920,
+    "endMs": 13192,
+    "timestampMs": 12920,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 13235,
+    "endMs": 13300,
+    "timestampMs": 13235,
+    "confidence": 1.0
+  },
+  {
+    "text": " bank,",
+    "startMs": 13354,
+    "endMs": 13777,
+    "timestampMs": 13354,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 13994,
+    "endMs": 14092,
+    "timestampMs": 13994,
+    "confidence": 1.0
+  },
+  {
+    "text": " terminal",
+    "startMs": 14136,
+    "endMs": 14450,
+    "timestampMs": 14136,
+    "confidence": 1.0
+  },
+  {
+    "text": " talks",
+    "startMs": 14504,
+    "endMs": 14743,
+    "timestampMs": 14504,
+    "confidence": 1.0
+  },
+  {
+    "text": " straight",
+    "startMs": 14776,
+    "endMs": 15047,
+    "timestampMs": 14776,
+    "confidence": 1.0
+  },
+  {
+    "text": " to",
+    "startMs": 15068,
+    "endMs": 15111,
+    "timestampMs": 15068,
+    "confidence": 1.0
+  },
+  {
+    "text": " that",
+    "startMs": 15166,
+    "endMs": 15285,
+    "timestampMs": 15166,
+    "confidence": 1.0
+  },
+  {
+    "text": " tiny",
+    "startMs": 15350,
+    "endMs": 15643,
+    "timestampMs": 15350,
+    "confidence": 1.0
+  },
+  {
+    "text": " gold",
+    "startMs": 15708,
+    "endMs": 15925,
+    "timestampMs": 15708,
+    "confidence": 1.0
+  },
+  {
+    "text": " chip",
+    "startMs": 15969,
+    "endMs": 16175,
+    "timestampMs": 15969,
+    "confidence": 1.0
+  },
+  {
+    "text": " on",
+    "startMs": 16229,
+    "endMs": 16283,
+    "timestampMs": 16229,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 16327,
+    "endMs": 16414,
+    "timestampMs": 16327,
+    "confidence": 1.0
+  },
+  {
+    "text": " card.",
+    "startMs": 16457,
+    "endMs": 16848,
+    "timestampMs": 16457,
+    "confidence": 1.0
+  },
+  {
+    "text": " Inside",
+    "startMs": 16988,
+    "endMs": 17411,
+    "timestampMs": 16988,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 17433,
+    "endMs": 17498,
+    "timestampMs": 17433,
+    "confidence": 1.0
+  },
+  {
+    "text": " chip",
+    "startMs": 17541,
+    "endMs": 17736,
+    "timestampMs": 17541,
+    "confidence": 1.0
+  },
+  {
+    "text": " sits",
+    "startMs": 17802,
+    "endMs": 18030,
+    "timestampMs": 17802,
+    "confidence": 1.0
+  },
+  {
+    "text": " a",
+    "startMs": 18214,
+    "endMs": 18312,
+    "timestampMs": 18214,
+    "confidence": 1.0
+  },
+  {
+    "text": " digital",
+    "startMs": 18409,
+    "endMs": 18789,
+    "timestampMs": 18409,
+    "confidence": 1.0
+  },
+  {
+    "text": " certificate",
+    "startMs": 18843,
+    "endMs": 19375,
+    "timestampMs": 18843,
+    "confidence": 1.0
+  },
+  {
+    "text": " signed",
+    "startMs": 19396,
+    "endMs": 19624,
+    "timestampMs": 19396,
+    "confidence": 1.0
+  },
+  {
+    "text": " by",
+    "startMs": 19647,
+    "endMs": 19711,
+    "timestampMs": 19647,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 19755,
+    "endMs": 19864,
+    "timestampMs": 19755,
+    "confidence": 1.0
+  },
+  {
+    "text": " bank,",
+    "startMs": 19907,
+    "endMs": 20341,
+    "timestampMs": 19907,
+    "confidence": 1.0
+  },
+  {
+    "text": " plus",
+    "startMs": 20525,
+    "endMs": 20764,
+    "timestampMs": 20525,
+    "confidence": 1.0
+  },
+  {
+    "text": " a",
+    "startMs": 20818,
+    "endMs": 20840,
+    "timestampMs": 20818,
+    "confidence": 1.0
+  },
+  {
+    "text": " hidden",
+    "startMs": 20916,
+    "endMs": 21177,
+    "timestampMs": 20916,
+    "confidence": 1.0
+  },
+  {
+    "text": " offline",
+    "startMs": 21252,
+    "endMs": 21707,
+    "timestampMs": 21252,
+    "confidence": 1.0
+  },
+  {
+    "text": " spending",
+    "startMs": 21730,
+    "endMs": 22088,
+    "timestampMs": 21730,
+    "confidence": 1.0
+  },
+  {
+    "text": " limit.",
+    "startMs": 22142,
+    "endMs": 22511,
+    "timestampMs": 22142,
+    "confidence": 1.0
+  },
+  {
+    "text": " The",
+    "startMs": 22651,
+    "endMs": 22761,
+    "timestampMs": 22651,
+    "confidence": 1.0
+  },
+  {
+    "text": " terminal",
+    "startMs": 22815,
+    "endMs": 23119,
+    "timestampMs": 22815,
+    "confidence": 1.0
+  },
+  {
+    "text": " checks",
+    "startMs": 23162,
+    "endMs": 23379,
+    "timestampMs": 23162,
+    "confidence": 1.0
+  },
+  {
+    "text": " that",
+    "startMs": 23401,
+    "endMs": 23509,
+    "timestampMs": 23401,
+    "confidence": 1.0
+  },
+  {
+    "text": " signature",
+    "startMs": 23564,
+    "endMs": 24019,
+    "timestampMs": 23564,
+    "confidence": 1.0
+  },
+  {
+    "text": " locally,",
+    "startMs": 24084,
+    "endMs": 24637,
+    "timestampMs": 24084,
+    "confidence": 1.0
+  },
+  {
+    "text": " confirms",
+    "startMs": 24790,
+    "endMs": 25245,
+    "timestampMs": 24790,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 25278,
+    "endMs": 25343,
+    "timestampMs": 25278,
+    "confidence": 1.0
+  },
+  {
+    "text": " card",
+    "startMs": 25386,
+    "endMs": 25614,
+    "timestampMs": 25386,
+    "confidence": 1.0
+  },
+  {
+    "text": " is",
+    "startMs": 25668,
+    "endMs": 25755,
+    "timestampMs": 25668,
+    "confidence": 1.0
+  },
+  {
+    "text": " genuine,",
+    "startMs": 25853,
+    "endMs": 26450,
+    "timestampMs": 25853,
+    "confidence": 1.0
+  },
+  {
+    "text": " and",
+    "startMs": 26689,
+    "endMs": 26819,
+    "timestampMs": 26689,
+    "confidence": 1.0
+  },
+  {
+    "text": " gives",
+    "startMs": 26873,
+    "endMs": 27024,
+    "timestampMs": 26873,
+    "confidence": 1.0
+  },
+  {
+    "text": " you",
+    "startMs": 27047,
+    "endMs": 27122,
+    "timestampMs": 27047,
+    "confidence": 1.0
+  },
+  {
+    "text": " a",
+    "startMs": 27165,
+    "endMs": 27198,
+    "timestampMs": 27165,
+    "confidence": 1.0
+  },
+  {
+    "text": " temporary",
+    "startMs": 27252,
+    "endMs": 27763,
+    "timestampMs": 27252,
+    "confidence": 1.0
+  },
+  {
+    "text": " green",
+    "startMs": 27860,
+    "endMs": 28175,
+    "timestampMs": 27860,
+    "confidence": 1.0
+  },
+  {
+    "text": " light.",
+    "startMs": 28250,
+    "endMs": 28674,
+    "timestampMs": 28250,
+    "confidence": 1.0
+  },
+  {
+    "text": " Here's",
+    "startMs": 28814,
+    "endMs": 29053,
+    "timestampMs": 28814,
+    "confidence": 1.0
+  },
+  {
+    "text": " where",
+    "startMs": 29085,
+    "endMs": 29226,
+    "timestampMs": 29085,
+    "confidence": 1.0
+  },
+  {
+    "text": " debit",
+    "startMs": 29292,
+    "endMs": 29552,
+    "timestampMs": 29292,
+    "confidence": 1.0
+  },
+  {
+    "text": " cards",
+    "startMs": 29595,
+    "endMs": 29921,
+    "timestampMs": 29595,
+    "confidence": 1.0
+  },
+  {
+    "text": " and",
+    "startMs": 29953,
+    "endMs": 30040,
+    "timestampMs": 29953,
+    "confidence": 1.0
+  },
+  {
+    "text": " credit",
+    "startMs": 30116,
+    "endMs": 30388,
+    "timestampMs": 30116,
+    "confidence": 1.0
+  },
+  {
+    "text": " cards",
+    "startMs": 30409,
+    "endMs": 30680,
+    "timestampMs": 30409,
+    "confidence": 1.0
+  },
+  {
+    "text": " split.",
+    "startMs": 30724,
+    "endMs": 31179,
+    "timestampMs": 30724,
+    "confidence": 1.0
+  },
+  {
+    "text": " A",
+    "startMs": 31320,
+    "endMs": 31396,
+    "timestampMs": 31320,
+    "confidence": 1.0
+  },
+  {
+    "text": " credit",
+    "startMs": 31472,
+    "endMs": 31743,
+    "timestampMs": 31472,
+    "confidence": 1.0
+  },
+  {
+    "text": " card",
+    "startMs": 31764,
+    "endMs": 32004,
+    "timestampMs": 31764,
+    "confidence": 1.0
+  },
+  {
+    "text": " runs",
+    "startMs": 32068,
+    "endMs": 32307,
+    "timestampMs": 32068,
+    "confidence": 1.0
+  },
+  {
+    "text": " on",
+    "startMs": 32362,
+    "endMs": 32427,
+    "timestampMs": 32362,
+    "confidence": 1.0
+  },
+  {
+    "text": " a",
+    "startMs": 32481,
+    "endMs": 32503,
+    "timestampMs": 32481,
+    "confidence": 1.0
+  },
+  {
+    "text": " pre-approved",
+    "startMs": 32579,
+    "endMs": 33164,
+    "timestampMs": 32579,
+    "confidence": 1.0
+  },
+  {
+    "text": " credit",
+    "startMs": 33207,
+    "endMs": 33468,
+    "timestampMs": 33207,
+    "confidence": 1.0
+  },
+  {
+    "text": " line,",
+    "startMs": 33501,
+    "endMs": 33837,
+    "timestampMs": 33501,
+    "confidence": 1.0
+  },
+  {
+    "text": " so",
+    "startMs": 33978,
+    "endMs": 34107,
+    "timestampMs": 33978,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 34173,
+    "endMs": 34237,
+    "timestampMs": 34173,
+    "confidence": 1.0
+  },
+  {
+    "text": " chip",
+    "startMs": 34303,
+    "endMs": 34552,
+    "timestampMs": 34303,
+    "confidence": 1.0
+  },
+  {
+    "text": " happily",
+    "startMs": 34618,
+    "endMs": 34964,
+    "timestampMs": 34618,
+    "confidence": 1.0
+  },
+  {
+    "text": " lets",
+    "startMs": 35019,
+    "endMs": 35214,
+    "timestampMs": 35019,
+    "confidence": 1.0
+  },
+  {
+    "text": " small",
+    "startMs": 35268,
+    "endMs": 35583,
+    "timestampMs": 35268,
+    "confidence": 1.0
+  },
+  {
+    "text": " snack",
+    "startMs": 35659,
+    "endMs": 35941,
+    "timestampMs": 35659,
+    "confidence": 1.0
+  },
+  {
+    "text": " purchases",
+    "startMs": 36007,
+    "endMs": 36506,
+    "timestampMs": 36007,
+    "confidence": 1.0
+  },
+  {
+    "text": " pass",
+    "startMs": 36646,
+    "endMs": 37069,
+    "timestampMs": 36646,
+    "confidence": 1.0
+  },
+  {
+    "text": " offline.",
+    "startMs": 37166,
+    "endMs": 37785,
+    "timestampMs": 37166,
+    "confidence": 1.0
+  },
+  {
+    "text": " Most",
+    "startMs": 37925,
+    "endMs": 38164,
+    "timestampMs": 37925,
+    "confidence": 1.0
+  },
+  {
+    "text": " debit",
+    "startMs": 38207,
+    "endMs": 38424,
+    "timestampMs": 38207,
+    "confidence": 1.0
+  },
+  {
+    "text": " cards,",
+    "startMs": 38447,
+    "endMs": 38707,
+    "timestampMs": 38447,
+    "confidence": 1.0
+  },
+  {
+    "text": " though,",
+    "startMs": 38728,
+    "endMs": 38902,
+    "timestampMs": 38728,
+    "confidence": 1.0
+  },
+  {
+    "text": " are",
+    "startMs": 38923,
+    "endMs": 39032,
+    "timestampMs": 38923,
+    "confidence": 1.0
+  },
+  {
+    "text": " programmed",
+    "startMs": 39076,
+    "endMs": 39521,
+    "timestampMs": 39076,
+    "confidence": 1.0
+  },
+  {
+    "text": " to",
+    "startMs": 39542,
+    "endMs": 39596,
+    "timestampMs": 39542,
+    "confidence": 1.0
+  },
+  {
+    "text": " demand",
+    "startMs": 39662,
+    "endMs": 39944,
+    "timestampMs": 39662,
+    "confidence": 1.0
+  },
+  {
+    "text": " a",
+    "startMs": 39998,
+    "endMs": 40020,
+    "timestampMs": 39998,
+    "confidence": 1.0
+  },
+  {
+    "text": " live",
+    "startMs": 40117,
+    "endMs": 40443,
+    "timestampMs": 40117,
+    "confidence": 1.0
+  },
+  {
+    "text": " balance",
+    "startMs": 40497,
+    "endMs": 40877,
+    "timestampMs": 40497,
+    "confidence": 1.0
+  },
+  {
+    "text": " check",
+    "startMs": 40909,
+    "endMs": 41116,
+    "timestampMs": 40909,
+    "confidence": 1.0
+  },
+  {
+    "text": " first,",
+    "startMs": 41192,
+    "endMs": 41701,
+    "timestampMs": 41192,
+    "confidence": 1.0
+  },
+  {
+    "text": " so",
+    "startMs": 41841,
+    "endMs": 41950,
+    "timestampMs": 41841,
+    "confidence": 1.0
+  },
+  {
+    "text": " they",
+    "startMs": 41993,
+    "endMs": 42091,
+    "timestampMs": 41993,
+    "confidence": 1.0
+  },
+  {
+    "text": " often",
+    "startMs": 42135,
+    "endMs": 42351,
+    "timestampMs": 42135,
+    "confidence": 1.0
+  },
+  {
+    "text": " decline",
+    "startMs": 42395,
+    "endMs": 42796,
+    "timestampMs": 42395,
+    "confidence": 1.0
+  },
+  {
+    "text": " mid-flight,",
+    "startMs": 42840,
+    "endMs": 43415,
+    "timestampMs": 42840,
+    "confidence": 1.0
+  },
+  {
+    "text": " or",
+    "startMs": 43555,
+    "endMs": 43675,
+    "timestampMs": 43555,
+    "confidence": 1.0
+  },
+  {
+    "text": " risk",
+    "startMs": 43729,
+    "endMs": 43924,
+    "timestampMs": 43729,
+    "confidence": 1.0
+  },
+  {
+    "text": " an",
+    "startMs": 43967,
+    "endMs": 44010,
+    "timestampMs": 43967,
+    "confidence": 1.0
+  },
+  {
+    "text": " overdraft",
+    "startMs": 44054,
+    "endMs": 44532,
+    "timestampMs": 44054,
+    "confidence": 1.0
+  },
+  {
+    "text": " once",
+    "startMs": 44575,
+    "endMs": 44749,
+    "timestampMs": 44575,
+    "confidence": 1.0
+  },
+  {
+    "text": " you",
+    "startMs": 44770,
+    "endMs": 44857,
+    "timestampMs": 44770,
+    "confidence": 1.0
+  },
+  {
+    "text": " land.",
+    "startMs": 44911,
+    "endMs": 45226,
+    "timestampMs": 44911,
+    "confidence": 1.0
+  },
+  {
+    "text": " For",
+    "startMs": 45366,
+    "endMs": 45507,
+    "timestampMs": 45366,
+    "confidence": 1.0
+  },
+  {
+    "text": " every",
+    "startMs": 45562,
+    "endMs": 45735,
+    "timestampMs": 45562,
+    "confidence": 1.0
+  },
+  {
+    "text": " approved",
+    "startMs": 45767,
+    "endMs": 46104,
+    "timestampMs": 45767,
+    "confidence": 1.0
+  },
+  {
+    "text": " tap,",
+    "startMs": 46125,
+    "endMs": 46516,
+    "timestampMs": 46125,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 46701,
+    "endMs": 46809,
+    "timestampMs": 46701,
+    "confidence": 1.0
+  },
+  {
+    "text": " terminal",
+    "startMs": 46852,
+    "endMs": 47233,
+    "timestampMs": 46852,
+    "confidence": 1.0
+  },
+  {
+    "text": " encrypts",
+    "startMs": 47287,
+    "endMs": 47699,
+    "timestampMs": 47287,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 47732,
+    "endMs": 47840,
+    "timestampMs": 47732,
+    "confidence": 1.0
+  },
+  {
+    "text": " receipt",
+    "startMs": 47894,
+    "endMs": 48241,
+    "timestampMs": 47894,
+    "confidence": 1.0
+  },
+  {
+    "text": " and",
+    "startMs": 48381,
+    "endMs": 48609,
+    "timestampMs": 48381,
+    "confidence": 1.0
+  },
+  {
+    "text": " stores",
+    "startMs": 48685,
+    "endMs": 49021,
+    "timestampMs": 48685,
+    "confidence": 1.0
+  },
+  {
+    "text": " it",
+    "startMs": 49076,
+    "endMs": 49141,
+    "timestampMs": 49076,
+    "confidence": 1.0
+  },
+  {
+    "text": " in",
+    "startMs": 49195,
+    "endMs": 49271,
+    "timestampMs": 49195,
+    "confidence": 1.0
+  },
+  {
+    "text": " a",
+    "startMs": 49325,
+    "endMs": 49348,
+    "timestampMs": 49325,
+    "confidence": 1.0
+  },
+  {
+    "text": " locked",
+    "startMs": 49423,
+    "endMs": 49683,
+    "timestampMs": 49423,
+    "confidence": 1.0
+  },
+  {
+    "text": " queue",
+    "startMs": 49749,
+    "endMs": 49988,
+    "timestampMs": 49749,
+    "confidence": 1.0
+  },
+  {
+    "text": " right",
+    "startMs": 50052,
+    "endMs": 50248,
+    "timestampMs": 50052,
+    "confidence": 1.0
+  },
+  {
+    "text": " inside",
+    "startMs": 50280,
+    "endMs": 50573,
+    "timestampMs": 50280,
+    "confidence": 1.0
+  },
+  {
+    "text": " its",
+    "startMs": 50606,
+    "endMs": 50704,
+    "timestampMs": 50606,
+    "confidence": 1.0
+  },
+  {
+    "text": " own",
+    "startMs": 50747,
+    "endMs": 50899,
+    "timestampMs": 50747,
+    "confidence": 1.0
+  },
+  {
+    "text": " memory.",
+    "startMs": 50942,
+    "endMs": 51365,
+    "timestampMs": 50942,
+    "confidence": 1.0
+  },
+  {
+    "text": " Then",
+    "startMs": 51506,
+    "endMs": 51798,
+    "timestampMs": 51506,
+    "confidence": 1.0
+  },
+  {
+    "text": " the",
+    "startMs": 51950,
+    "endMs": 52080,
+    "timestampMs": 51950,
+    "confidence": 1.0
+  },
+  {
+    "text": " moment",
+    "startMs": 52156,
+    "endMs": 52406,
+    "timestampMs": 52156,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 52450,
+    "endMs": 52558,
+    "timestampMs": 52450,
+    "confidence": 1.0
+  },
+  {
+    "text": " plane",
+    "startMs": 52591,
+    "endMs": 52829,
+    "timestampMs": 52591,
+    "confidence": 1.0
+  },
+  {
+    "text": " touches",
+    "startMs": 52862,
+    "endMs": 53165,
+    "timestampMs": 52862,
+    "confidence": 1.0
+  },
+  {
+    "text": " down",
+    "startMs": 53220,
+    "endMs": 53458,
+    "timestampMs": 53220,
+    "confidence": 1.0
+  },
+  {
+    "text": " and",
+    "startMs": 53502,
+    "endMs": 53578,
+    "timestampMs": 53502,
+    "confidence": 1.0
+  },
+  {
+    "text": " connects",
+    "startMs": 53621,
+    "endMs": 53914,
+    "timestampMs": 53621,
+    "confidence": 1.0
+  },
+  {
+    "text": " to",
+    "startMs": 53947,
+    "endMs": 54012,
+    "timestampMs": 53947,
+    "confidence": 1.0
+  },
+  {
+    "text": " airport",
+    "startMs": 54066,
+    "endMs": 54424,
+    "timestampMs": 54066,
+    "confidence": 1.0
+  },
+  {
+    "text": " Wi-Fi",
+    "startMs": 54489,
+    "endMs": 54858,
+    "timestampMs": 54489,
+    "confidence": 1.0
+  },
+  {
+    "text": " or",
+    "startMs": 54923,
+    "endMs": 54999,
+    "timestampMs": 54923,
+    "confidence": 1.0
+  },
+  {
+    "text": " cell",
+    "startMs": 55053,
+    "endMs": 55237,
+    "timestampMs": 55053,
+    "confidence": 1.0
+  },
+  {
+    "text": " towers,",
+    "startMs": 55293,
+    "endMs": 55856,
+    "timestampMs": 55293,
+    "confidence": 1.0
+  },
+  {
+    "text": " that",
+    "startMs": 55996,
+    "endMs": 56170,
+    "timestampMs": 55996,
+    "confidence": 1.0
+  },
+  {
+    "text": " whole",
+    "startMs": 56203,
+    "endMs": 56377,
+    "timestampMs": 56203,
+    "confidence": 1.0
+  },
+  {
+    "text": " batch",
+    "startMs": 56420,
+    "endMs": 56767,
+    "timestampMs": 56420,
+    "confidence": 1.0
+  },
+  {
+    "text": " shoots",
+    "startMs": 57006,
+    "endMs": 57288,
+    "timestampMs": 57006,
+    "confidence": 1.0
+  },
+  {
+    "text": " straight",
+    "startMs": 57342,
+    "endMs": 57667,
+    "timestampMs": 57342,
+    "confidence": 1.0
+  },
+  {
+    "text": " to",
+    "startMs": 57700,
+    "endMs": 57743,
+    "timestampMs": 57700,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 57797,
+    "endMs": 57895,
+    "timestampMs": 57797,
+    "confidence": 1.0
+  },
+  {
+    "text": " bank.",
+    "startMs": 57950,
+    "endMs": 58319,
+    "timestampMs": 57950,
+    "confidence": 1.0
+  },
+  {
+    "text": " That's",
+    "startMs": 58459,
+    "endMs": 58676,
+    "timestampMs": 58459,
+    "confidence": 1.0
+  },
+  {
+    "text": " why",
+    "startMs": 58708,
+    "endMs": 58806,
+    "timestampMs": 58708,
+    "confidence": 1.0
+  },
+  {
+    "text": " your",
+    "startMs": 58850,
+    "endMs": 58958,
+    "timestampMs": 58850,
+    "confidence": 1.0
+  },
+  {
+    "text": " phone",
+    "startMs": 59012,
+    "endMs": 59240,
+    "timestampMs": 59012,
+    "confidence": 1.0
+  },
+  {
+    "text": " buzzes",
+    "startMs": 59273,
+    "endMs": 59555,
+    "timestampMs": 59273,
+    "confidence": 1.0
+  },
+  {
+    "text": " at",
+    "startMs": 59609,
+    "endMs": 59674,
+    "timestampMs": 59609,
+    "confidence": 1.0
+  },
+  {
+    "text": " baggage",
+    "startMs": 59750,
+    "endMs": 60130,
+    "timestampMs": 59750,
+    "confidence": 1.0
+  },
+  {
+    "text": " claim",
+    "startMs": 60151,
+    "endMs": 60434,
+    "timestampMs": 60151,
+    "confidence": 1.0
+  },
+  {
+    "text": " for",
+    "startMs": 60574,
+    "endMs": 60726,
+    "timestampMs": 60574,
+    "confidence": 1.0
+  },
+  {
+    "text": " snacks",
+    "startMs": 60780,
+    "endMs": 61073,
+    "timestampMs": 60780,
+    "confidence": 1.0
+  },
+  {
+    "text": " you",
+    "startMs": 61094,
+    "endMs": 61160,
+    "timestampMs": 61094,
+    "confidence": 1.0
+  },
+  {
+    "text": " ate",
+    "startMs": 61203,
+    "endMs": 61311,
+    "timestampMs": 61203,
+    "confidence": 1.0
+  },
+  {
+    "text": " three",
+    "startMs": 61344,
+    "endMs": 61529,
+    "timestampMs": 61344,
+    "confidence": 1.0
+  },
+  {
+    "text": " hours",
+    "startMs": 61561,
+    "endMs": 61800,
+    "timestampMs": 61561,
+    "confidence": 1.0
+  },
+  {
+    "text": " ago.",
+    "startMs": 61833,
+    "endMs": 62169,
+    "timestampMs": 61833,
+    "confidence": 1.0
+  },
+  {
+    "text": " Follow",
+    "startMs": 62309,
+    "endMs": 62613,
+    "timestampMs": 62309,
+    "confidence": 1.0
+  },
+  {
+    "text": " for",
+    "startMs": 62667,
+    "endMs": 62765,
+    "timestampMs": 62667,
+    "confidence": 1.0
+  },
+  {
+    "text": " more",
+    "startMs": 62808,
+    "endMs": 62950,
+    "timestampMs": 62808,
+    "confidence": 1.0
+  },
+  {
+    "text": " everyday",
+    "startMs": 63015,
+    "endMs": 63394,
+    "timestampMs": 63015,
+    "confidence": 1.0
+  },
+  {
+    "text": " tech",
+    "startMs": 63449,
+    "endMs": 63644,
+    "timestampMs": 63449,
+    "confidence": 1.0
+  },
+  {
+    "text": " breakdowns.",
+    "startMs": 63698,
+    "endMs": 64361,
+    "timestampMs": 63698,
+    "confidence": 1.0
+  }
+]

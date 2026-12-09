@@ -1,0 +1,14 @@
+How does a 7-character link handle billions of clicks without melting a server?
+A user pastes a 120-character URL, and that write request hits a load balancer first.
+It spreads incoming traffic evenly across stateless app servers so one machine never stalls.
+Now the server needs a short code. Digits plus lowercase and uppercase letters give you 62 symbols.
+62 to the 7th power gives 3.5 trillion unique links.
+Hashing with MD5 and slicing 7 characters fails as the table grows, because collisions force extra database reads on every write.
+Instead, pull a unique integer from a counter service and encode it in Base 62. Zero collisions, zero retries.
+That mapping saves into an indexed database like Postgres or DynamoDB, and warms a Redis cache immediately.
+That cache is critical, because users click links roughly 100 times more than they create them.
+When a user clicks, the load balancer routes them to an app server, which checks Redis in memory first.
+On a cache hit, it responds in under a millisecond without touching the database.
+Only on a cache miss does it query the database and refill Redis.
+One last trap: return HTTP 301 and browsers cache it forever, blinding analytics. Return 302 so clicks still hit your load balancer.
+User to load balancer, Base 62 to database, Redis for reads, and 302 for metrics. Follow for more system design breakdowns.

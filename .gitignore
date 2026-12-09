@@ -1,0 +1,35 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Personal creator profile (generated locally during setup / about-me)
+brand/about_me/
+
+# Media, renders, audio binaries & reference footage
+References/
+public/
+videos/*/renders/
+videos/*/audio/*.wav
+videos/*/audio/*.mp3
+videos/*/stills/
+videos/*/storyboard/
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Dependencies & build artifacts
+node_modules/
+videos/*/node_modules/
+videos/*/*/node_modules/
+animation-skills/kit/node_modules/
+animation-skills/kit/.venv/
+animation-skills/kit/models/
+__pycache__/
+.venv/
+out/
+dist/
+*.log

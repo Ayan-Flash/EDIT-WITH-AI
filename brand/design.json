@@ -1,0 +1,14 @@
+{
+  "background": "#F4F2EC",
+  "text": "#1E192E",
+  "accent": "#6D28D9",
+  "accent_2": "#0D9488",
+  "font_title": "Bricolage Grotesque",
+  "font_body": "DM Sans",
+  "font_mono": "Fira Code",
+  "caption_size": 56,
+  "caption_position": "bottom",
+  "sfx": [],
+  "music": false,
+  "max_hold": 3.0
+}

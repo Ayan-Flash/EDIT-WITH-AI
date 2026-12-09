@@ -1,0 +1,179 @@
+1
+00:00:00,000 --> 00:00:01,881
+You're sitting at 35,000 feet with
+
+2
+00:00:01,985 --> 00:00:03,123
+zero Wi-Fi,
+
+3
+00:00:03,286 --> 00:00:04,923
+you tap your card for snacks,
+
+4
+00:00:05,120 --> 00:00:06,571
+and somehow it approves in two
+
+5
+00:00:06,641 --> 00:00:07,187
+seconds.
+
+6
+00:00:07,837 --> 00:00:08,673
+Without internet,
+
+7
+00:00:08,835 --> 00:00:10,240
+that card machine can't reach your
+
+8
+00:00:10,310 --> 00:00:11,656
+bank or Visa at all.
+
+9
+00:00:12,411 --> 00:00:14,268
+So why doesn't it just decline?
+
+10
+00:00:14,918 --> 00:00:16,346
+Instead of calling the bank,
+
+11
+00:00:16,579 --> 00:00:17,960
+the terminal talks straight to that
+
+12
+00:00:18,030 --> 00:00:19,632
+tiny gold chip on your card.
+
+13
+00:00:20,108 --> 00:00:22,035
+Inside the chip sits a digital
+
+14
+00:00:22,093 --> 00:00:23,696
+certificate signed by your bank,
+
+15
+00:00:23,893 --> 00:00:26,018
+plus a hidden offline spending limit.
+
+16
+00:00:26,586 --> 00:00:28,711
+The terminal checks that signature locally,
+
+17
+00:00:28,874 --> 00:00:30,650
+confirms the card is genuine,
+
+18
+00:00:30,906 --> 00:00:32,496
+and gives you a temporary green
+
+19
+00:00:32,577 --> 00:00:33,030
+light.
+
+20
+00:00:33,506 --> 00:00:35,190
+Here's where debit cards and credit
+
+21
+00:00:35,213 --> 00:00:36,037
+cards split.
+
+22
+00:00:36,687 --> 00:00:37,953
+A credit card runs on a
+
+23
+00:00:38,034 --> 00:00:39,381
+pre-approved credit line,
+
+24
+00:00:39,857 --> 00:00:41,575
+so the chip happily lets small
+
+25
+00:00:41,656 --> 00:00:44,083
+snack purchases pass offline.
+
+26
+00:00:44,733 --> 00:00:45,569
+Most debit cards,
+
+27
+00:00:45,592 --> 00:00:45,778
+though,
+
+28
+00:00:45,801 --> 00:00:47,427
+are programmed to demand a live
+
+29
+00:00:47,485 --> 00:00:48,773
+balance check first,
+
+30
+00:00:49,191 --> 00:00:50,875
+so they often decline mid-flight,
+
+31
+00:00:51,293 --> 00:00:52,686
+or risk an overdraft once you
+
+32
+00:00:52,744 --> 00:00:53,081
+land.
+
+33
+00:00:53,650 --> 00:00:54,880
+For every approved tap,
+
+34
+00:00:55,078 --> 00:00:57,272
+the terminal encrypts your receipt and
+
+35
+00:00:57,353 --> 00:00:58,747
+stores it in a locked queue
+
+36
+00:00:58,816 --> 00:01:00,221
+right inside its own memory.
+
+37
+00:01:00,976 --> 00:01:02,752
+Then the moment your plane touches
+
+38
+00:01:02,810 --> 00:01:04,563
+down and connects to airport Wi-Fi
+
+39
+00:01:04,633 --> 00:01:05,631
+or cell towers,
+
+40
+00:01:06,049 --> 00:01:07,918
+that whole batch shoots straight to
+
+41
+00:01:07,976 --> 00:01:08,534
+your bank.
+
+42
+00:01:09,103 --> 00:01:10,403
+That's why your phone buzzes at
+
+43
+00:01:10,485 --> 00:01:12,574
+baggage claim for snacks you ate
+
+44
+00:01:12,609 --> 00:01:13,492
+three hours ago.
+
+45
+00:01:14,246 --> 00:01:16,441
+Follow for more everyday tech breakdowns.

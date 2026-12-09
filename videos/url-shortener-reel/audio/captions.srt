@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:01,927
+How does a 7-character link handle
+
+2
+00:00:01,985 --> 00:00:03,669
+billions of clicks without melting a
+
+3
+00:00:03,738 --> 00:00:04,226
+server?
+
+4
+00:00:04,795 --> 00:00:07,895
+A user pastes a 120-character URL,
+
+5
+00:00:08,011 --> 00:00:09,659
+and that write request hits a
+
+6
+00:00:09,752 --> 00:00:11,088
+load balancer first.
+
+7
+00:00:11,656 --> 00:00:14,036
+It spreads incoming traffic evenly across
+
+8
+00:00:14,083 --> 00:00:16,277
+stateless app servers so one machine
+
+9
+00:00:16,439 --> 00:00:17,275
+never stalls.
+
+10
+00:00:17,844 --> 00:00:19,098
+Now the server needs a short
+
+11
+00:00:19,144 --> 00:00:19,528
+code.
+
+12
+00:00:20,015 --> 00:00:22,360
+Digits plus lowercase and uppercase letters
+
+13
+00:00:22,418 --> 00:00:24,079
+give you 62 symbols.
+
+14
+00:00:24,566 --> 00:00:26,250
+62 to the 7th power gives
+
+15
+00:00:26,331 --> 00:00:28,595
+3.5 trillion unique links.
+
+16
+00:00:29,164 --> 00:00:31,126
+Hashing with MD5 and slicing 7
+
+17
+00:00:31,196 --> 00:00:33,216
+characters fails as the table grows,
+
+18
+00:00:33,355 --> 00:00:35,886
+because collisions force extra database reads
+
+19
+00:00:35,944 --> 00:00:36,920
+on every write.
+
+20
+00:00:37,488 --> 00:00:38,104
+Instead,
+
+21
+00:00:38,301 --> 00:00:39,660
+pull a unique integer from a
+
+22
+00:00:39,718 --> 00:00:41,506
+counter service and encode it in
+
+23
+00:00:41,598 --> 00:00:42,574
+Base 62.
+
+24
+00:00:43,235 --> 00:00:44,222
+Zero collisions,
+
+25
+00:00:44,582 --> 00:00:45,708
+zero retries.
+
+26
+00:00:46,475 --> 00:00:48,401
+That mapping saves into an indexed
+
+27
+00:00:48,494 --> 00:00:51,165
+database like Postgres or DynamoDB,
+
+28
+00:00:51,432 --> 00:00:53,858
+and warms a Redis cache immediately.
+
+29
+00:00:54,520 --> 00:00:55,913
+That cache is critical,
+
+30
+00:00:56,052 --> 00:00:58,374
+because users click links roughly 100
+
+31
+00:00:58,432 --> 00:00:59,965
+times more than they create them.
+
+32
+00:01:00,731 --> 00:01:01,857
+When a user clicks,
+
+33
+00:01:01,962 --> 00:01:03,494
+the load balancer routes them to
+
+34
+00:01:03,564 --> 00:01:04,284
+an app server,
+
+35
+00:01:04,330 --> 00:01:06,339
+which checks Redis in memory first.
+
+36
+00:01:06,826 --> 00:01:07,790
+On a cache hit,
+
+37
+00:01:08,022 --> 00:01:10,042
+it responds in under a millisecond
+
+38
+00:01:10,275 --> 00:01:11,935
+without touching the database.
+
+39
+00:01:12,422 --> 00:01:13,641
+Only on a cache miss does
+
+40
+00:01:13,688 --> 00:01:15,604
+it query the database and refill
+
+41
+00:01:15,685 --> 00:01:16,207
+Redis.
+
+42
+00:01:16,776 --> 00:01:20,016
+One last trap: return HTTP 301
+
+43
+00:01:20,248 --> 00:01:21,931
+and browsers cache it forever,
+
+44
+00:01:22,071 --> 00:01:23,232
+blinding analytics.
+
+45
+00:01:23,894 --> 00:01:26,424
+Return 302 so clicks still hit
+
+46
+00:01:26,471 --> 00:01:27,400
+your load balancer.
+
+47
+00:01:28,062 --> 00:01:29,304
+User to load balancer,
+
+48
+00:01:29,408 --> 00:01:31,150
+Base 62 to database,
+
+49
+00:01:31,417 --> 00:01:32,485
+Redis for reads,
+
+50
+00:01:32,624 --> 00:01:34,342
+and 302 for metrics.
+
+51
+00:01:34,911 --> 00:01:37,338
+Follow for more system design breakdowns.
