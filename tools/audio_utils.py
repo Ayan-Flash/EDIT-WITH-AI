@@ -91,14 +91,40 @@ def chars_to_remotion_words(
     starts_sec: Iterable[float],
     ends_sec: Iterable[float],
 ) -> list[dict]:
-    """Group ElevenLabs character alignment arrays into Remotion Caption word tokens."""
+    """Group ElevenLabs character alignment arrays into Remotion Caption word tokens.
+
+    Skips inline audio/emotion stage tags in square brackets (e.g. `[excited]`).
+    """
     words: list[dict] = []
     buf: list[str] = []
     w_start_ms: int | None = None
     w_end_ms: int = 0
     leading_space = False
+    in_bracket = False
 
     for ch, s_sec, e_sec in zip(characters, starts_sec, ends_sec):
+        if ch == "[":
+            if buf:
+                prefix = " " if leading_space else ""
+                words.append(
+                    {
+                        "text": prefix + "".join(buf),
+                        "startMs": w_start_ms if w_start_ms is not None else round(s_sec * 1000),
+                        "endMs": max(w_end_ms, (w_start_ms or round(s_sec * 1000)) + 20),
+                        "timestampMs": w_start_ms if w_start_ms is not None else round(s_sec * 1000),
+                        "confidence": 1.0,
+                    }
+                )
+                buf = []
+                w_start_ms = None
+                leading_space = bool(words)
+            in_bracket = True
+            continue
+        if in_bracket:
+            if ch == "]":
+                in_bracket = False
+            continue
+
         s_ms = round(s_sec * 1000)
         e_ms = round(e_sec * 1000)
         if ch.isspace():

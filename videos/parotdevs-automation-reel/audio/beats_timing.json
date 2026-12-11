@@ -1,0 +1,51 @@
+[
+  {
+    "id": "hook",
+    "startMs": 0,
+    "speechEndMs": 5398,
+    "endMs": 5818,
+    "pauseAfterMs": 420
+  },
+  {
+    "id": "pain",
+    "startMs": 5818,
+    "speechEndMs": 14445,
+    "endMs": 14825,
+    "pauseAfterMs": 380
+  },
+  {
+    "id": "reveal",
+    "startMs": 14825,
+    "speechEndMs": 20009,
+    "endMs": 20369,
+    "pauseAfterMs": 360
+  },
+  {
+    "id": "pipeline",
+    "startMs": 20369,
+    "speechEndMs": 33249,
+    "endMs": 33649,
+    "pauseAfterMs": 400
+  },
+  {
+    "id": "payoff",
+    "startMs": 33649,
+    "speechEndMs": 41120,
+    "endMs": 41480,
+    "pauseAfterMs": 360
+  },
+  {
+    "id": "plug",
+    "startMs": 41480,
+    "speechEndMs": 47203,
+    "endMs": 47523,
+    "pauseAfterMs": 320
+  },
+  {
+    "id": "cta",
+    "startMs": 47500,
+    "speechEndMs": 51535,
+    "endMs": 52185,
+    "pauseAfterMs": 650
+  }
+]

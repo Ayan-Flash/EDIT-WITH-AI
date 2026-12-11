@@ -1,0 +1,528 @@
+<!-- Example for the stick-figure skill: our own clip, built for a local frame-by-frame renderer (fonts load from local paths here; use system fonts instead.) -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>plane</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#a9dcfc}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// /stick-figure: "Why do your ears pop on a plane?"
+// v10 variation of toast.html (v9): same sky, outlined clouds, title type, line weight, white bubble, same beat times.
+// Scene: a cutaway plane cabin climbing through the sky; one big stick figure in a seat. An inset circle zooms on his
+// ear: as the cabin air thins, the air trapped behind the eardrum pushes it outward (it bulges). He winces, holds his
+// ear, yawns, the tube to the throat opens, air escapes, the eardrum snaps back: POP.
+//   0.0-0.6   climbing, he smiles, looks out of the window; eardrum flat
+//   0.633-0.8 dotted climb arrow grows (v8 arrow beat), off 1.35-1.45
+//   0.6-1.95  outside air in the ear canal thins, arrows behind the eardrum grow, eardrum bulges out
+//   1.033-1.133 subtitle fades in (v8 beat)
+//   1.25-1.9  he winces, hand to his ear
+//   1.95-2.32 big yawn, arms stretch up; the tube opens, air flows down it
+//   2.32      POP: eardrum snaps flat, comic burst, bubble "Pop!" (2.35-3.6)
+//   2.6+      relieved, arms down; after 3.7 he relaxes, gentle sway, clouds keep passing
+window.DURATION = 6.0;
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const ease = (k) => (k = clamp(k), k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+const INK = '#16171c';
+const FS = 1.15;                     // figure scale vs toast
+const R = 63 * FS;                   // head radius
+const LW = 13;                       // limb width
+
+// ---------- drawing helpers ----------
+function line(pts, w = LW, col = INK) {
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.stroke();
+}
+function limb(ax, ay, bx, by, L, side, w = LW) {
+  const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy);
+  const half = L / 2;
+  let kx, ky;
+  if (d >= L) { kx = (ax + bx) / 2; ky = (ay + by) / 2; }
+  else {
+    const hgt = Math.sqrt(half * half - (d / 2) * (d / 2));
+    const nx = -dy / d, ny = dx / d;
+    kx = (ax + bx) / 2 + nx * hgt * side; ky = (ay + by) / 2 + ny * hgt * side;
+  }
+  line([[ax, ay], [kx, ky], [bx, by]], w);
+  return [kx, ky];
+}
+function rr(x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function cloud(x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 7 / s * 0.9; g.lineJoin = 'round';
+  g.beginPath();
+  g.moveTo(-78, 30);
+  g.arc(-50, 6, 28, Math.PI * 0.62, Math.PI * 1.45);
+  g.arc(-8, -14, 40, Math.PI * 1.08, Math.PI * 1.88);
+  g.arc(46, 6, 30, Math.PI * 1.32, Math.PI * 0.42);
+  g.lineTo(-58, 34);
+  g.quadraticCurveTo(-80, 34, -78, 30);
+  g.closePath(); g.fill(); g.stroke();
+  g.lineWidth = 5 / s; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-38, -10); g.quadraticCurveTo(-30, -8, -26, -2); g.stroke();
+  g.restore();
+}
+function bubble(cx, by, text, a) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a;
+  g.font = '700 58px Poppins';
+  const tw = g.measureText(text).width, w = tw + 60, h = 98;
+  const x = cx - w / 2, y = by - h;
+  g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 7; g.lineJoin = 'round';
+  rr(x, y, w, h, h / 2); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(cx - 14, y + h - 3); g.lineTo(cx, y + h + 22); g.lineTo(cx + 14, y + h - 3);
+  g.fill(); g.stroke();
+  g.fillRect(cx - 12, y + h - 9, 24, 8);
+  g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, cx, y + h / 2 + 3);
+  g.restore();
+}
+
+// ---------- scene geometry (plane space, rotated nose up about PIV) ----------
+const ANG = 0.07, PS = 1.08;                    // climb angle (rad, ~4 deg), nose (left) up
+const PIV = [540, 1110];
+const FLOOR = 1372;                  // cabin floor top
+const CAB = { x0: 150, x1: 870, y0: 800, y1: 1425 };
+const HIP = [452, 1262], NECK = [474, 1066];
+function bump(t) { return Math.sin(t * 5.3) * 2.5 + Math.sin(t * 11.7 + 1) * 1.2; }
+function toScreen(x, y, t) {
+  const dx = (x - PIV[0]) * PS, dy = (y - PIV[1]) * PS, c = Math.cos(ANG), s = Math.sin(ANG);
+  return [PIV[0] + c * dx - s * dy, PIV[1] + s * dx + c * dy + bump(t)];
+}
+function planeSpace(t) { g.translate(0, bump(t)); g.translate(PIV[0], PIV[1]); g.rotate(ANG); g.scale(PS, PS); g.translate(-PIV[0], -PIV[1]); }
+
+// ---------- sky + outside ----------
+function sky() {
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#8fcffd'); gr.addColorStop(0.45, '#b4e0fb'); gr.addColorStop(1, '#e3f5fd');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+// clouds stream right and down past the climbing plane (wrapping, pure function of t)
+const SKY_CLOUDS = [
+  { x: 120, y: 640, s: 1.0, v: 70 }, { x: 610, y: 668, s: 0.85, v: 55 }, { x: 960, y: 610, s: 0.9, v: 80 },
+  { x: 160, y: 1600, s: 1.1, v: 95 }, { x: 760, y: 1680, s: 1.25, v: 110 }, { x: 420, y: 1830, s: 0.9, v: 85 },
+];
+function skyClouds(t) {
+  for (const c of SKY_CLOUDS) {
+    const span = W + 300;
+    const x = ((c.x + c.v * t + 150) % span + span) % span - 150;
+    cloud(x, c.y + c.v * 0.12 * t, c.s);
+  }
+}
+function groundBelow(t) {
+  // fields and tiny houses far below, sinking away as the plane climbs
+  const y0 = 1700 + 85 * t;
+  if (y0 > H + 10) return;
+  g.save();
+  g.fillStyle = '#9fd47e'; g.strokeStyle = INK; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(-20, y0 + 30);
+  for (let x = -20; x <= W + 40; x += 60) g.lineTo(x, y0 + 30 - Math.sin(x * 0.012 + 1) * 26);
+  g.lineTo(W + 40, H + 20); g.lineTo(-20, H + 20); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#7cbf5c'; g.fillRect(-20, y0 + 110, W + 60, 400);
+  for (let i = 0; i < 7; i++) {
+    const hx = 60 + i * 150 + (i % 2) * 30, hy = y0 + 70 + (i % 3) * 14;
+    g.fillStyle = i % 2 ? '#ffffff' : '#ffd8a8'; g.lineWidth = 4;
+    g.fillRect(hx, hy, 34, 24); g.strokeRect(hx, hy, 34, 24);
+    g.fillStyle = '#e8473b'; g.beginPath(); g.moveTo(hx - 5, hy); g.lineTo(hx + 17, hy - 16); g.lineTo(hx + 39, hy); g.closePath(); g.fill(); g.stroke();
+  }
+  g.restore();
+}
+
+// ---------- plane body ----------
+function wing() {
+  g.save(); g.fillStyle = '#d7dde8'; g.strokeStyle = INK; g.lineWidth = 9; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(380, 1420); g.lineTo(620, 1420); g.lineTo(880, 1585); g.lineTo(790, 1600); g.closePath(); g.fill(); g.stroke();
+  // engine
+  g.fillStyle = '#ffffff'; rr(520, 1468, 170, 62, 31); g.fill(); g.stroke();
+  g.fillStyle = INK; rr(520, 1468, 26, 62, 13); g.fill();
+  g.restore();
+}
+function fuselage(t) {
+  g.save(); g.strokeStyle = INK; g.lineJoin = 'round';
+  // body: long tube, rounded nose off to the left
+  g.fillStyle = '#ffffff'; g.lineWidth = 10;
+  rr(-40, 750, 1400, 690, 300); g.fill(); g.stroke();
+  // cheatline stripe
+  g.fillStyle = '#3d6fd1';
+  g.save(); rr(-40, 750, 1400, 690, 300); g.clip(); g.fillRect(-60, 1372, 1500, 22); g.restore();
+  // cockpit windows on the nose
+  g.fillStyle = '#1f2a3d';
+  g.save(); g.translate(46, 880); g.rotate(-0.55); rr(-26, -16, 52, 30, 8); g.fill(); g.restore();
+  g.save(); g.translate(98, 836); g.rotate(-0.35); rr(-24, -15, 48, 28, 8); g.fill(); g.restore();
+  // passenger windows outside the cutaway
+  for (const wx of [920, 1000]) { g.fillStyle = '#bfe6fd'; g.lineWidth = 6; g.beginPath(); g.ellipse(wx, 1000, 20, 30, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  g.restore();
+}
+function cabin(t) {
+  const { x0, x1, y0, y1 } = CAB;
+  g.save(); g.strokeStyle = INK; g.lineJoin = 'round';
+  // interior wall
+  g.fillStyle = '#f7efe2'; g.lineWidth = 10;
+  rr(x0, y0, x1 - x0, y1 - y0, 36); g.fill();
+  g.save(); rr(x0, y0, x1 - x0, y1 - y0, 36); g.clip();
+  g.fillStyle = '#eadfcd'; g.fillRect(x0, 1150, x1 - x0, 230);
+  // overhead bin
+  g.fillStyle = '#e4e7ee'; g.lineWidth = 8;
+  g.beginPath(); g.moveTo(x0 - 10, y0 - 10); g.lineTo(x1 + 10, y0 - 10); g.lineTo(x1 + 10, 875); g.quadraticCurveTo(x1 - 40, 900, x1 - 120, 900);
+  g.lineTo(x0 + 70, 900); g.quadraticCurveTo(x0 + 10, 900, x0 - 10, 860); g.closePath(); g.fill(); g.stroke();
+  line([[x0 + 330, 812], [x0 + 330, 892]], 6);
+  g.fillStyle = '#9aa3b5'; rr(x0 + 150, 878, 60, 10, 5); g.fill(); rr(x0 + 470, 878, 60, 10, 5); g.fill();
+  // window with sky and clouds rushing past
+  const wx = 238, wy = 1010;
+  g.fillStyle = '#d9dde6'; g.lineWidth = 8; g.beginPath(); g.ellipse(wx, wy, 78, 108, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.save(); g.beginPath(); g.ellipse(wx, wy, 58, 88, 0, 0, Math.PI * 2); g.clip();
+  const wg = g.createLinearGradient(0, wy - 90, 0, wy + 90); wg.addColorStop(0, '#7cc4fb'); wg.addColorStop(1, '#cdeefd');
+  g.fillStyle = wg; g.fillRect(wx - 70, wy - 100, 140, 200);
+  for (let i = 0; i < 3; i++) {
+    const ph = ((t * 0.9 + i / 3) % 1);
+    cloud(wx - 120 + ph * 240, wy - 110 + ph * 220 + (i - 1) * 30, 0.55);
+  }
+  g.restore();
+  g.lineWidth = 8; g.beginPath(); g.ellipse(wx, wy, 58, 88, 0, 0, Math.PI * 2); g.stroke();
+  // floor (carpet strip like the toast floor strip)
+  g.fillStyle = '#c8ccd8'; g.fillRect(x0, FLOOR - 6, x1 - x0, 20);
+  line([[x0, FLOOR - 6], [x1, FLOOR - 6]], 5, '#7d8393');
+  g.fillStyle = '#5d6b8a'; g.fillRect(x0, FLOOR + 14, x1 - x0, 60);
+  g.restore();
+  g.lineWidth = 10; rr(x0, y0, x1 - x0, y1 - y0, 36); g.stroke();
+  g.restore();
+}
+function seatBack() {
+  g.save(); g.strokeStyle = INK; g.lineJoin = 'round'; g.lineWidth = 9;
+  // leg
+  g.fillStyle = '#9aa3b5'; rr(498, 1300, 24, FLOOR - 1300, 6); g.fill(); g.stroke();
+  // back, slightly reclined
+  g.save(); g.translate(540, 1290); g.rotate(0.12);
+  g.fillStyle = '#3d6fd1'; rr(-38, -318, 76, 330, 30); g.fill(); g.stroke();
+  // headrest cover
+  g.fillStyle = '#ffffff'; rr(-34, -312, 68, 74, 22); g.fill(); g.stroke();
+  g.restore();
+  g.restore();
+}
+function seatCushion() {
+  g.save(); g.strokeStyle = INK; g.lineJoin = 'round'; g.lineWidth = 9;
+  g.fillStyle = '#3d6fd1'; rr(340, 1266, 222, 48, 20); g.fill(); g.stroke();
+  // armrest
+  g.restore();
+}
+
+// ---------- head ----------
+// mood 'smile' | 'flat' | 'wince' | 'yawn' | 'relief'
+function head(cx, cy, look, mood, blink, yawnK) {
+  g.save(); g.translate(cx, cy); g.scale(R / 54, R / 54);
+  g.fillStyle = '#fcfcfc'; g.strokeStyle = INK; g.lineWidth = 10;
+  g.beginPath(); g.arc(0, 0, 54, 0, Math.PI * 2); g.fill(); g.stroke();
+  // ear on the side of the head (behind the centre, he faces left)
+  g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath(); g.arc(EAR_L[0], EAR_L[1], 11, -Math.PI * 0.55, Math.PI * 0.6); g.stroke();
+  g.beginPath(); g.arc(EAR_L[0] - 1, EAR_L[1] + 1, 4, -Math.PI * 0.4, Math.PI * 0.5); g.stroke();
+  const ex = look * 12;
+  const eyes = [-22, 2];   // eye x (face turned left)
+  g.fillStyle = INK;
+  if (mood === 'wince') {
+    for (const e of eyes) {
+      line([[e + ex - 8, -12], [e + ex + 6, -6], [e + ex - 8, 0]], 5);
+    }
+    // gritted wobbly mouth
+    line([[ex - 26, 24], [ex - 18, 20], [ex - 10, 25], [ex - 2, 20], [ex + 6, 24]], 5);
+  } else if (mood === 'yawn') {
+    for (const e of eyes) line([[e + ex - 8, -8], [e + ex + 8, -8]], 5);
+    const k = yawnK;
+    g.beginPath(); g.ellipse(ex - 10, 22, 11 + 6 * k, 8 + 14 * k, 0, 0, Math.PI * 2); g.fill();
+  } else {
+    for (const e of eyes) {
+      if (blink || mood === 'relief') {
+        if (mood === 'relief') { g.lineWidth = 5; g.strokeStyle = INK; g.beginPath(); g.arc(e + ex, -4, 8, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+        else line([[e + ex - 7, -6], [e + ex + 7, -6]], 5);
+      } else { g.beginPath(); g.arc(e + ex, -6, 7.5, 0, Math.PI * 2); g.fill(); }
+    }
+    if (mood === 'flat') {
+      line([[ex - 24, 25], [ex + 4, 25]], 5.5);
+      for (const e of eyes) line([[e + ex - 9, -22], [e + ex + 9, -17]], 5);
+    } else {
+      g.strokeStyle = INK; g.lineWidth = 5.5; g.lineCap = 'round';
+      g.beginPath(); g.arc(ex - 10, 6, 19, Math.PI * 0.22, Math.PI * 0.78); g.stroke();
+    }
+  }
+  // red cap, brim to the left (he faces left)
+  g.fillStyle = '#e8473b'; g.strokeStyle = INK; g.lineWidth = 8; g.lineJoin = 'round';
+  g.beginPath(); g.arc(0, -10, 56, Math.PI * 1.06, Math.PI * 1.94); g.closePath(); g.fill(); g.stroke();
+  const bd = -1;
+  g.beginPath();
+  g.moveTo(-60 * 1.6, -22); g.lineTo(60 * 0.9, -22);
+  g.lineTo(56, -10); g.lineTo(-62, -8);
+  g.quadraticCurveTo(-84, -14, -96, -22);
+  g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = INK; g.beginPath(); g.arc(0, -64, 6, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+const EAR_L = [26, 6];      // ear centre in head-local units (54 = radius)
+
+// ---------- the seated figure (plane space) ----------
+function figure(t, st) {
+  const sway = Math.sin(t * 2.1) * 2;
+  const neck = [NECK[0] + sway, NECK[1] + st.slump];
+  const hip = HIP;
+  const hc = [neck[0] + 4 + st.tilt * 10, neck[1] - R + 4];
+  // legs: thigh forward to the knee, shin down to the floor (far leg first, slightly offset)
+  for (const off of [16, 0]) {
+    const knee = [318 + off, 1242], foot = [300 + off + (off ? 0 : st.tap), FLOOR - 4 - (off ? 0 : st.lift)];
+    line([[hip[0] + off * 0.3, hip[1]], knee, foot]);
+    line([[foot[0], foot[1]], [foot[0] - 26, foot[1]]], LW);
+  }
+  // torso
+  line([neck, hip]);
+  const sh = [lerp(neck[0], hip[0], 0.11), lerp(neck[1], hip[1], 0.11)];
+  // ear position in plane space
+  const s = R / 54; const ear = [hc[0] + EAR_L[0] * s, hc[1] + EAR_L[1] * s];
+  // arms: far arm then near arm
+  const UA = 98 * FS;
+  const hands = [st.handFar, st.handNear];
+  for (let i = 0; i < 2; i++) {
+    let hnd = hands[i];
+    if (hnd === 'ear') hnd = [ear[0] + 6, ear[1] + 2];
+    limb(sh[0], sh[1], hnd[0], hnd[1], 2 * UA, i === 0 ? 1 : 1);
+  }
+  head(hc[0], hc[1], st.look, st.mood, st.blink, st.yawnK);
+  // hand blob over the ear when holding it
+  return { head: hc, ear };
+}
+
+// ---------- ear inset ----------
+const INS = { x: 738, y: 965, r: 150 };
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const DOTS_IN = Array.from({ length: 16 }, () => ({ x: -112 + rnd() * 100, y: -62 + rnd() * 124, p: rnd() * 6.28 }));
+const DOTS_OUT = Array.from({ length: 16 }, () => ({ x: 28 + rnd() * 120, y: -50 + rnd() * 100, p: rnd() * 6.28 }));
+const T_POP = 2.32;
+
+function bulgeAt(t) {
+  if (t < T_POP) return sstep(0.55, 1.95, t);
+  const L = t - T_POP;
+  const snap = 1 - sstep(0, 0.06, L);
+  return snap - 0.28 * Math.exp(-L * 9) * Math.sin(clamp(L - 0.03, 0) * 34) * sstep(0.02, 0.06, L);
+}
+function arrowR(x0, y, len, w, col) {
+  g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + len - 10, y); g.stroke();
+  g.beginPath(); g.moveTo(x0 + len + 6, y); g.lineTo(x0 + len - 14, y - 14); g.lineTo(x0 + len - 14, y + 14); g.closePath(); g.fill();
+  g.restore();
+}
+function burst(x, y, r, a) {
+  if (a <= 0 || r <= 0) return;
+  g.save(); g.globalAlpha = a; g.translate(x, y);
+  g.fillStyle = '#ffd43b'; g.strokeStyle = INK; g.lineWidth = 8; g.lineJoin = 'round';
+  g.beginPath();
+  const N = 12;
+  for (let i = 0; i <= N * 2; i++) {
+    const ang = i / (N * 2) * Math.PI * 2 - Math.PI / 2, rr2 = i % 2 ? r * 0.58 : r * (i % 4 ? 0.92 : 1);
+    i ? g.lineTo(Math.cos(ang) * rr2, Math.sin(ang) * rr2) : g.moveTo(Math.cos(ang) * rr2, Math.sin(ang) * rr2);
+  }
+  g.closePath(); g.fill(); g.stroke();
+  g.restore();
+}
+function inset(t, earS) {
+  const { x, y, r } = INS;
+  // callout wedge from the ear to the circle
+  const dx = x - earS[0], dy = y - earS[1], d = Math.hypot(dx, dy);
+  const a0 = Math.atan2(dy, dx), da = Math.asin(r / d);
+  const tl = Math.sqrt(d * d - r * r);
+  const p1 = [earS[0] + Math.cos(a0 - da) * tl, earS[1] + Math.sin(a0 - da) * tl];
+  const p2 = [earS[0] + Math.cos(a0 + da) * tl, earS[1] + Math.sin(a0 + da) * tl];
+  g.save();
+  g.fillStyle = 'rgba(255,255,255,.55)';
+  g.beginPath(); g.moveTo(earS[0], earS[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.closePath(); g.fill();
+  g.setLineDash([2, 14]); line([earS, p1], 6); g.setLineDash([2, 14]); line([earS, p2], 6); g.setLineDash([]);
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.arc(earS[0], earS[1], 22, 0, Math.PI * 2); g.stroke();
+
+  const LP = t - T_POP;
+  if (LP >= 0) burst(x, y, r * 1.42 * sstep(0, 0.07, LP) * (1 + 0.03 * Math.sin(LP * 20)), 1 - sstep(0.55, 0.7, LP));
+  g.save(); g.translate(x, y);
+  // rim
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, r + 12, 0, Math.PI * 2); g.fill();
+  g.save(); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.clip();
+  g.fillStyle = '#f3b7a4'; g.fillRect(-r, -r, 2 * r, 2 * r);
+  const b = bulgeAt(t);
+  const open = sstep(2.05, 2.28, t) * (1 - sstep(2.75, 3.1, t));
+  g.strokeStyle = INK; g.lineJoin = 'round';
+  // tube to the throat (pinched shut until he yawns)
+  const tw = lerp(5, 30, open);
+  g.fillStyle = '#fff3dc'; g.lineWidth = 6;
+  g.beginPath();
+  g.moveTo(-88 - tw / 2, 50); g.quadraticCurveTo(-110 - tw / 2, 110, -150, 170 - tw * 0.2);
+  g.lineTo(-150 + tw * 1.2, 190);
+  g.quadraticCurveTo(-110 + tw / 2 + 6, 120, -88 + tw / 2, 50); g.closePath(); g.fill(); g.stroke();
+  // middle ear chamber (air trapped behind the drum)
+  g.fillStyle = '#fff3dc'; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(0, -70); g.bezierCurveTo(-60, -96, -138, -70, -134, 0); g.bezierCurveTo(-138, 70, -60, 96, 0, 70); g.closePath(); g.fill(); g.stroke();
+  // ear canal to the outside (cabin air)
+  g.fillStyle = '#d9f2fd';
+  g.fillRect(0, -62, r + 20, 124);
+  line([[2, -62], [r + 20, -62]], 7); line([[2, 62], [r + 20, 62]], 7);
+  // air: dense behind the drum; outside thins as the cabin pressure drops, evens out after the pop
+  const nOut = Math.round(lerp(16, 6, sstep(0.5, 1.8, t)));
+  const nIn = t < T_POP + 0.05 ? 16 : Math.round(lerp(16, 6, sstep(T_POP + 0.05, T_POP + 0.5, t)));
+  g.fillStyle = '#5a7fa6';
+  for (let i = 0; i < nOut; i++) { const d0 = DOTS_OUT[i]; g.beginPath(); g.arc(d0.x + 40 * b * (d0.y < 40 && d0.y > -40 ? 0.6 : 0) + Math.sin(t * 7 + d0.p) * 5, d0.y + Math.cos(t * 6 + d0.p) * 5, 6.5, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#c0663f';
+  for (let i = 0; i < nIn; i++) { const d0 = DOTS_IN[i]; g.beginPath(); g.arc(d0.x + Math.sin(t * 8 + d0.p) * 5, d0.y + Math.cos(t * 7 + d0.p) * 5, 6.5, 0, Math.PI * 2); g.fill(); }
+  // air escaping down the opened tube
+  if (open > 0.05 && t < 3.0) for (let i = 0; i < 4; i++) {
+    const u = ((t - 2.05) * 1.6 + i / 4) % 1; if (u < 0) continue;
+    const px = lerp(-90, -150, u), py = lerp(50, 175, u) ;
+    g.globalAlpha = open; g.beginPath(); g.arc(px - 6 * u, py, 6.5, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  }
+  // pressure arrows behind the drum pushing it out
+  const aa = sstep(0.6, 0.9, t) * (t < T_POP ? 1 : 1 - sstep(T_POP, T_POP + 0.06, t));
+  if (aa > 0) {
+    g.save(); g.globalAlpha = aa;
+    const len = 26 + 48 * b, x0 = -112 + 30 * (1 - b);
+    for (const [ay, k] of [[-36, 0.85], [0, 1], [36, 0.85]]) arrowR(x0 + (1 - k) * 20, ay, len * k + 6 * Math.sin(t * 14), 12, '#e8473b');
+    g.restore();
+  }
+  // eardrum: bulges out into the canal
+  const bx = 70 * b;
+  g.strokeStyle = '#b8323f'; g.lineWidth = 14; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, -64); g.quadraticCurveTo(bx * 2, 0, 0, 64); g.stroke();
+  // bone touching the drum (small)
+  g.restore();
+  g.lineWidth = 8; g.strokeStyle = INK; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+  // label
+  g.font = '800 30px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const lw = g.measureText('eardrum').width + 34;
+  g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 5; rr(-lw / 2, -r - 30, lw, 46, 23); g.fill(); g.stroke();
+  g.fillStyle = INK; g.fillText('eardrum', 0, -r - 6);
+  g.restore();
+}
+
+function dottedArrow(k, a) {
+  if (a <= 0 || k <= 0) return;
+  g.save(); g.globalAlpha = a; g.fillStyle = '#1f4f7a';
+  const p0 = [470, 722], c = [330, 720], p1 = [190, 640];
+  const pt = (u) => [(1 - u) * (1 - u) * p0[0] + 2 * u * (1 - u) * c[0] + u * u * p1[0], (1 - u) * (1 - u) * p0[1] + 2 * u * (1 - u) * c[1] + u * u * p1[1]];
+  const N = 10;
+  for (let i = 0; i < N; i++) { const u = i / (N - 1) * 0.9; if (u > k * 0.9) break; const [x, y] = pt(u); g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill(); }
+  if (k > 0.95) {
+    const [x, y] = pt(1), [px, py] = pt(0.9);
+    g.translate(x, y); g.rotate(Math.atan2(y - py, x - px));
+    g.beginPath(); g.moveTo(12, 0); g.lineTo(-15, -13); g.lineTo(-15, 13); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+
+const L1 = 'Why do your ears pop', L2 = 'on a plane?', SUB = 'Air pressure drops as you climb';
+function title(t) {
+  g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.save(); g.letterSpacing = '-2px';
+  let fs = 80; g.font = `900 ${fs}px Inter`;
+  while (fs > 50 && Math.max(g.measureText(L1).width, g.measureText(L2).width) > 860) { fs -= 1; g.font = `900 ${fs}px Inter`; }
+  g.fillText(L1, W / 2, 368);
+  g.fillText(L2, W / 2, 368 + fs * 1.15);
+  g.restore();
+  const a = sstep(1.033, 1.133, t);
+  if (a > 0) {
+    g.save(); g.globalAlpha = a; g.fillStyle = '#245f93'; g.letterSpacing = '-0.5px';
+    let ss = 44; g.font = `700 ${ss}px Inter`;
+    while (ss > 30 && g.measureText(SUB).width > 860) { ss -= 1; g.font = `700 ${ss}px Inter`; }
+    g.fillText(SUB, W / 2, 548 + (1 - a) * 8);
+    g.restore();
+  }
+}
+
+// ---------- pose over time ----------
+function pose(t) {
+  const st = { mood: 'smile', look: -1, blink: ((t + 1.7) % 3.1) < 0.09, yawnK: 0, slump: 0, tilt: 0, tap: 0, lift: 0 };
+  const lap = [372 + Math.sin(t * 1.7) * 3, 1236], lapF = [392, 1234];
+  const armrest = [404 + Math.sin(t * 1.7 + 1) * 3, 1232];
+  st.handFar = armrest; st.handNear = lap;
+  if (t > 0.75) st.mood = 'flat';
+  if (t > 0.75) st.look = lerp(-1, 0.6, sstep(0.75, 0.95, t));
+  if (t >= 1.2 && t < 1.95) { st.mood = 'wince'; st.tilt = sstep(1.2, 1.35, t); }
+  // near hand goes up to the ear 1.25-1.9
+  const toEar = sstep(1.22, 1.42, t) * (1 - sstep(1.88, 2.0, t));
+  // yawn + stretch 1.95-2.5
+  const yk = sstep(1.95, 2.12, t) * (1 - sstep(2.36, 2.5, t));
+  if (t >= 1.95 && t < 2.45) { st.mood = 'yawn'; st.yawnK = yk; st.tilt = -0.6 * yk; }
+  if (t >= 2.45) { st.mood = 'relief'; }
+  if (t >= 3.7) { st.mood = 'smile'; st.look = lerp(0.6, -1, sstep(3.7, 3.95, t)); }
+  st.handEar = toEar;
+  const shY = NECK[1] + 22;
+  const up = (sx) => [NECK[0] + sx, shY - 175 - Math.sin(t * 9) * 4 * yk];
+  if (yk > 0.01) {
+    st.handFar = [lerp(armrest[0], NECK[0] + 120, yk), lerp(armrest[1], shY - 190, yk)];
+    st.handNear = [lerp(lap[0], NECK[0] - 150, yk), lerp(lap[1], shY - 185, yk)];
+  } else if (toEar > 0) {
+    st.handNear = toEar > 0.999 ? 'ear' : null;
+    st._toEar = toEar;
+  }
+  st.slump = -6 * yk + (t > 2.5 && t < 3.6 ? 6 * Math.sin(clamp((t - 2.5) / 1.1) * Math.PI) : 0);
+  if (t > 3.7) st.tap = Math.max(0, Math.sin((t - 3.7) * Math.PI * 2 * 1.6)) * 0;
+  return { st, lap };
+}
+
+window.seek = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, W, H);
+  sky();
+  skyClouds(t);
+  groundBelow(t);
+  title(t);
+  const ak = sstep(0.633, 0.8, t), aa = 1 - sstep(1.35, 1.45, t);
+  dottedArrow(ak, aa);
+
+  const { st, lap } = pose(t);
+  g.save(); planeSpace(t);
+  wing();
+  fuselage(t);
+  cabin(t);
+  seatBack();
+  // resolve hand-to-ear blend (needs the ear position)
+  if (st._toEar != null && st.handNear === null) {
+    const s = R / 54, hc = [NECK[0] + 4 + st.tilt * 10, NECK[1] - R + 4];
+    const ear = [hc[0] + EAR_L[0] * s + 6, hc[1] + EAR_L[1] * s + 2];
+    const k = ease(st._toEar);
+    st.handNear = [lerp(lap[0], ear[0], k), lerp(lap[1], ear[1], k)];
+  }
+  seatCushion();
+  const f = figure(t, st);
+  g.restore();
+  // wince lines by the ear while it hurts
+  const earS = toScreen(f.ear[0], f.ear[1], t);
+  const hurt = sstep(1.0, 1.2, t) * (1 - sstep(1.95, 2.05, t));
+  if (hurt > 0) {
+    g.save(); g.globalAlpha = hurt;
+    for (const [ang, d0] of [[-2.3, 70], [-1.9, 74], [-2.7, 70]]) {
+      const j = Math.sin(t * 30) * 3;
+      line([[earS[0] + Math.cos(ang) * d0 - 30, earS[1] + Math.sin(ang) * d0 - 30 + j], [earS[0] + Math.cos(ang) * (d0 + 26) - 30, earS[1] + Math.sin(ang) * (d0 + 26) - 30 + j]], 7);
+    }
+    g.restore();
+  }
+  inset(t, earS);
+  // bubble
+  const popA = sstep(2.35, 2.383, t) * (1 - sstep(3.6, 3.633, t));
+  const hs = toScreen(f.head[0], f.head[1], t);
+  bubble(clamp(hs[0] - 30, 190, W - 190), hs[1] - R - 36, 'Pop!', popA);
+};
+
+(async () => {
+  await document.fonts.load('900 80px Inter'); await document.fonts.load('700 42px Inter'); await document.fonts.load('800 30px Inter');
+  await document.fonts.load('700 54px Poppins');
+  await document.fonts.ready;
+  window.seek(0);
+  window.__ready = true;
+})();
+</script>
+</body></html>

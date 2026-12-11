@@ -1,0 +1,72 @@
+{
+  "voice": "Chris",
+  "model": "eleven_v4",
+  "beats": [
+    {
+      "id": "hook",
+      "text": "[curious] Wait... [short pause] why are you still copy-pasting the exact same data every single morning?",
+      "stability": 0.28,
+      "similarity": 0.78,
+      "style": 0.68,
+      "speed": 1.03,
+      "pauseAfterMs": 420
+    },
+    {
+      "id": "pain",
+      "text": "[sighs] A new lead emails you. You open a spreadsheet, paste their details, ping Slack, and build an invoice... [frustrated] all by hand.",
+      "stability": 0.30,
+      "similarity": 0.78,
+      "style": 0.64,
+      "speed": 1.05,
+      "pauseAfterMs": 380
+    },
+    {
+      "id": "reveal",
+      "text": "[excited] That's literally what automation eliminates! [warm] Think of it like setting up digital dominoes.",
+      "stability": 0.30,
+      "similarity": 0.80,
+      "style": 0.72,
+      "speed": 1.02,
+      "pauseAfterMs": 360
+    },
+    {
+      "id": "pipeline",
+      "text": "One trigger fires — say, a client submits a form. [confident] Automatically, your system validates it, saves it to your database, sends a welcome email, and alerts Slack... [amazed] in under two seconds.",
+      "stability": 0.34,
+      "similarity": 0.78,
+      "style": 0.62,
+      "speed": 1.04,
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "payoff",
+      "text": "[confident] Zero typos. Zero midnight spreadsheet sprints. You design the rules once, and it runs reliably while you sleep.",
+      "stability": 0.32,
+      "similarity": 0.78,
+      "style": 0.65,
+      "speed": 1.02,
+      "pauseAfterMs": 360
+    },
+    {
+      "id": "plug",
+      "text": "[warm] And if you want custom automation like this built for your business, we at Parot can build and ship it for you.",
+      "stability": 0.34,
+      "similarity": 0.80,
+      "style": 0.60,
+      "speed": 1.01,
+      "pauseAfterMs": 320
+    },
+    {
+      "id": "cta",
+      "text": "[cheerful] Follow Parot Devs for more crisp tech breakdowns just like this!",
+      "stability": 0.28,
+      "similarity": 0.80,
+      "style": 0.72,
+      "speed": 1.02,
+      "pauseAfterMs": 650,
+      "replacePhrases": {
+        "Parot Devs": "parotdevs"
+      }
+    }
+  ]
+}

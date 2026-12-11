@@ -8,7 +8,17 @@
   "font_mono": "Fira Code",
   "caption_size": 56,
   "caption_position": "bottom",
-  "sfx": [],
+  "sfx": [
+    "click",
+    "whoosh",
+    "pop",
+    "ding",
+    "typing",
+    "error",
+    "hit",
+    "boom",
+    "scratch"
+  ],
   "music": false,
   "max_hold": 3.0
 }

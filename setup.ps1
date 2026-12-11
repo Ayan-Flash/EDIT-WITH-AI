@@ -66,6 +66,29 @@ try {
       }
     }
   }
+
+  # 5. Lemo-Opuscar Node & Python audio dependencies
+  $LEMO = Join-Path $ROOT 'skills\lemo-opuscar'
+  if (Test-Path $LEMO) {
+    Say 'Installing Lemo-Opuscar dependencies (three, playwright-core, audio libs)...'
+    if (Get-Command pnpm -ErrorAction SilentlyContinue) {
+      pnpm install --dir $LEMO --config.node-linker=hoisted --reporter=append-only
+    } else {
+      npm install --prefix $LEMO --no-audit --no-fund
+    }
+    node (Join-Path $LEMO 'node_modules\playwright-core\cli.js') install chromium-headless-shell
+    $lemoReq = Join-Path $LEMO 'requirements.txt'
+    if ((Test-Path $lemoReq) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+      python -m pip install --quiet -r $lemoReq
+    }
+  }
+
+  # 6. Hydrate workspace Openverse SFX into sfx/
+  $sfxTool = Join-Path $ROOT 'tools\openverse_sfx.py'
+  if ((Test-Path $sfxTool) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+    Say 'Syncing Openverse SFX library into sfx/...'
+    python $sfxTool sync --out-dir (Join-Path $ROOT 'sfx')
+  }
 } finally {
   Pop-Location
 }

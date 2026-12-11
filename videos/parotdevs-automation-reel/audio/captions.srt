@@ -1,0 +1,123 @@
+1
+00:00:00,240 --> 00:00:00,840
+Wait...
+
+2
+00:00:01,387 --> 00:00:02,880
+why are you still copy-pasting the
+
+3
+00:00:03,040 --> 00:00:05,520
+exact same data every single morning?
+
+4
+00:00:06,645 --> 00:00:08,418
+A new lead emails you.
+
+5
+00:00:08,458 --> 00:00:09,698
+You open a spreadsheet,
+
+6
+00:00:09,738 --> 00:00:10,978
+paste their details,
+
+7
+00:00:11,018 --> 00:00:11,978
+ping Slack,
+
+8
+00:00:12,058 --> 00:00:13,428
+and build an invoice...
+
+9
+00:00:13,498 --> 00:00:14,890
+all by hand.
+
+10
+00:00:14,905 --> 00:00:17,705
+That's literally what automation eliminates!
+
+11
+00:00:17,785 --> 00:00:18,905
+Think of it like setting up
+
+12
+00:00:19,105 --> 00:00:20,354
+digital dominoes.
+
+13
+00:00:20,369 --> 00:00:22,609
+One trigger fires — say,
+
+14
+00:00:22,689 --> 00:00:24,369
+a client submits a form.
+
+15
+00:00:24,449 --> 00:00:25,409
+Automatically,
+
+16
+00:00:25,529 --> 00:00:27,049
+your system validates it,
+
+17
+00:00:27,089 --> 00:00:28,409
+saves it to your database,
+
+18
+00:00:28,449 --> 00:00:29,756
+sends a welcome email,
+
+19
+00:00:29,782 --> 00:00:31,089
+and alerts Slack...
+
+20
+00:00:31,169 --> 00:00:33,249
+in under two seconds.
+
+21
+00:00:33,809 --> 00:00:34,969
+Zero typos.
+
+22
+00:00:35,169 --> 00:00:37,249
+Zero midnight spreadsheet sprints.
+
+23
+00:00:37,489 --> 00:00:39,009
+You design the rules once,
+
+24
+00:00:39,089 --> 00:00:40,609
+and it runs reliably while you
+
+25
+00:00:40,769 --> 00:00:41,329
+sleep.
+
+26
+00:00:41,544 --> 00:00:43,000
+And if you want custom automation
+
+27
+00:00:43,080 --> 00:00:44,960
+like this built for your business,
+
+28
+00:00:45,000 --> 00:00:46,520
+we at Parot can build and
+
+29
+00:00:46,600 --> 00:00:47,485
+ship it for you.
+
+30
+00:00:47,580 --> 00:00:49,900
+Follow parotdevs for more crisp tech
+
+31
+00:00:49,980 --> 00:00:51,535
+breakdowns just like this!
